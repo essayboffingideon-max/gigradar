@@ -1,0 +1,6 @@
+{
+  "name": "GigRadar",
+  "description": "Real-time client opportunity discovery and lead aggregator for freelancers and service providers across social platforms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

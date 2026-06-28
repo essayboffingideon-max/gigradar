@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigRadar - Freelance Lead Aggregator</title>
+    <script>
+      (function() {
+        try {
+          var rawFetch = window.fetch;
+          var storedFetch = rawFetch;
+          
+          var desc = {
+            get: function() {
+              return storedFetch;
+            },
+            set: function(val) {
+              storedFetch = val;
+            },
+            configurable: true,
+            enumerable: true
+          };
+
+          Object.defineProperty(window, 'fetch', desc);
+          
+          if (typeof self !== 'undefined') {
+            try {
+              Object.defineProperty(self, 'fetch', desc);
+            } catch (e) {}
+          }
+          
+          if (typeof globalThis !== 'undefined') {
+            try {
+              Object.defineProperty(globalThis, 'fetch', desc);
+            } catch (e) {}
+          }
+        } catch (e) {
+          console.warn("Failed to patch fetch property descriptors:", e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
