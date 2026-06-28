@@ -6,7 +6,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
@@ -470,19 +470,17 @@ function generateSimulationLeads(categories: string[], platforms: string[], budg
   pool.forEach((item, index) => {
     if (!categories.includes(item.category)) return;
     if (requestedPlatforms.length > 0 && !requestedPlatforms.includes(item.platform)) return;
-    if (budgetKeyword) {
-      const textMatch = `${item.content} ${item.budgetInfo} ${item.tags.join(" ")}`.toLowerCase();
-      if (!textMatch.includes(budgetKeyword.toLowerCase())) return;
-    }
 
-    const postDate = new Date(now.getTime() - item.ageHours * 60 * 60 * 1000);
+    const ageMs = item.ageHours * 60 * 60 * 1000;
+    const timestamp = new Date(now.getTime() - ageMs).toISOString();
+
     result.push({
-      id: `sim-${index}-${item.platform.toLowerCase()}`,
+      id: `sim-${item.category.replace(/\s+/g, "-").toLowerCase()}-${index}`,
       platform: item.platform,
       author: item.author,
       content: item.content,
       summary: item.summary,
-      timestamp: postDate.toISOString(),
+      timestamp,
       budgetInfo: item.budgetInfo,
       locationInfo: item.locationInfo,
       category: item.category,
@@ -512,9 +510,10 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+  app.listen(Number(PORT), "0.0.0.0", () => {
+    console.log(`Server running on http://0.0.0.0:${PORT}`);
   });
 }
 
 startServer();
+
